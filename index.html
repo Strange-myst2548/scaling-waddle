@@ -1,0 +1,109 @@
+<html style="text-align: center;">
+<style>
+button,input,h1,h3,h4{
+  font-family: Courier;
+  font-weight: bold;
+  transition: 0.2s;
+  border-radius: 5px;
+}
+button,input{
+    border: 1px solid black;
+}
+h3:hover,h4:hover{
+  transform: rotate(-5deg);
+}
+input:active{
+background: white;
+}
+  .invis{
+    display: none;
+  }
+  .websites{
+    animation: fadein 1s;
+  }
+  @keyframes fadein{
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .invis_button{
+    background: #FFFFFF;
+    border: 0px;
+  }
+</style>
+
+<h1>... </h1>
+<h1>Website Link Below</h1>
+<h3>Please Enter Full Links! Some links may not work properly!</h3>
+<input type="text" id="text" spellcheck="false" value="https://">
+<input type="button" onclick="doit();" value="Open Site">
+<!-- New Blob Button -->
+<input type="button" onclick="openBlob();" value="Open as Blob" style="background-color: #e0f7fa;">
+
+<div>
+    <input type="button" id="button" value="What Sites Work??" onclick="sites();">
+</div>
+
+<div class="invis websites" id="sites">
+    <h4>Click Text To Visit Site</h4>
+    <input type="button" class="invis_button" value="https://159.195.59.55.nip.io/" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://wmath.vercel.app" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://azgames.io" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://incog.works" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://buy.wine-software.com" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://easycs.majoitus.ee/" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://dashmetry.com" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://onecompiler.com" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://femoi.dk" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://pt.axsetubal.pt/" onclick="openWithURL(this.value);"></br>
+    <input type="button" class="invis_button" value="https://pizzaedition.one" onclick="openWithURL(this.value);">
+</div>
+
+<script>
+document.addEventListener('keypress',(e) => {
+    if (e.key == "Enter") {
+        doit();
+    }
+})
+
+// Original Function
+function doit() {
+    try {
+        var html = '<iframe src="' + document.getElementById('text').value + '" style="position:fixed; top:0; left:0; bottom:0; right:0; width:100%; height:100%; border:none; margin:0; padding:0; overflow:hidden; z-index:999999;"></iframe>';
+        var newWindow = window.open();
+        newWindow.document.body.insertAdjacentHTML('afterbegin', html);
+    } catch (error) {
+        alert('Something Went Wrong!');
+    }
+}
+
+// NEW BLOB FUNCTION
+function openBlob() {
+    try {
+        const url = document.getElementById('text').value;
+        const blobHTML = `
+            <html>
+            <body style="margin:0; padding:0;">
+                <iframe src="${url}" style="width:100%; height:100vh; border:none;"></iframe>
+            </body>
+            </html>`;
+        
+        const blob = new Blob([blobHTML], { type: 'text/html' });
+        const blobURL = URL.createObjectURL(blob);
+        window.open(blobURL);
+    } catch (error) {
+        alert('Blob creation failed!');
+    }
+}
+
+function sites() {
+    var list = document.getElementById('sites')
+    list.classList.toggle('invis');
+}
+
+function openWithURL(value) {
+    var html = '<iframe src="' + value + '" height="100%;" width="100%;"></iframe>';
+    var newWindow = window.open();
+    newWindow.document.body.insertAdjacentHTML('afterbegin', html);
+}
+</script>
+</html>
